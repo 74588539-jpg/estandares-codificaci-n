@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="COMIDAS SAY - Disfruta del catálogo de comida más variado y delicioso, con ofertas increíbles en más de 50 platos gourmet. Delivery rápido a tu hogar.">
+  <title>COMIDAS SAY | Catálogo Gourmet y Ofertas 3D</title>
+  
+  <!-- Google Fonts: Montserrat & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Utilities Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <span class="delivery-promo"><i class="fa-solid fa-truck-fast-motorcycle"></i> ¡Delivery gratis en compras mayores a S/. 100!</span>
+      <div class="top-bar-right">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+          <i class="fa-solid fa-moon"></i>
+          <i class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Section with 3D Title -->
+  <header class="header">
+    <div class="container header-container">
+      <!-- Logo / Branding -->
+      <div class="logo-area">
+        <div class="logo-circle">S</div>
+        <span class="logo-text">SAY Foods</span>
+      </div>
+
+      <!-- 3D Title Container -->
+      <div class="title-3d-wrapper">
+        <h1 class="title-3d" id="main-title">COMIDAS SAY</h1>
+        <p class="subtitle">Sabor extraordinario a tu alcance • Más de 50 especialidades</p>
+      </div>
+
+      <!-- Action Buttons (Cart Icon) -->
+      <div class="header-actions">
+        <button id="cart-trigger" class="cart-btn" aria-label="Ver carrito">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Promos Carousel -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="badge-promo">OFERTAS DE HOY</span>
+          <h2>¡Sabores irresistibles con hasta 30% de Descuento!</h2>
+          <p>Explora nuestras categorías seleccionadas y déjate deleitar por el auténtico sabor gourmet en la comodidad de tu hogar.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary scroll-to-menu">Explorar Menú</button>
+            <button class="btn btn-secondary filter-offers">Ver Ofertas</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-food-card card-1">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Hamburguesa SAY">
+            <div class="info">
+              <h4>Burger SAY</h4>
+              <span class="discount-badge">-20%</span>
+            </div>
+          </div>
+          <div class="floating-food-card card-2">
+            <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=400&q=80" alt="Sushi SAY">
+            <div class="info">
+              <h4>Sushi Roll</h4>
+              <span class="discount-badge">-20%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Controls Section -->
+  <section class="menu-section" id="menu-anchor">
+    <div class="container">
+      <div class="menu-header">
+        <h3 class="section-title">Nuestra Carta de Especialidades</h3>
+        <p class="section-desc">Selecciona tu antojo ideal entre nuestras variedad de categorías</p>
+      </div>
+
+      <!-- Search & Filters Toolbar -->
+      <div class="filter-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Buscar tu plato favorito (ej: Ceviche, Tacos, Tiramisú)...">
+          <button id="search-clear" class="clear-btn" aria-label="Limpiar búsqueda"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="sort-box">
+          <label for="sort-select"><i class="fa-solid fa-arrow-down-wide-short"></i> Ordenar por:</label>
+          <select id="sort-select">
+            <option value="default">Recomendado</option>
+            <option value="price-asc">Precio: Menor a Mayor</option>
+            <option value="price-desc">Precio: Mayor a Menor</option>
+            <option value="rating">Más Valorados</option>
+            <option value="discount">Mayores Ofertas</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Categories tabs -->
+      <div class="categories-tabs" id="categories-container">
+        <button class="tab-btn active" data-category="all">
+          <i class="fa-solid fa-utensils"></i> Todo el Menú
+        </button>
+        <button class="tab-btn" data-category="entradas">
+          <i class="fa-solid fa-cheese"></i> Entradas
+        </button>
+        <button class="tab-btn" data-category="platos-fuertes">
+          <i class="fa-solid fa-drumstick-bite"></i> Platos Fuertes
+        </button>
+        <button class="tab-btn" data-category="postres">
+          <i class="fa-solid fa-ice-cream"></i> Postres
+        </button>
+        <button class="tab-btn" data-category="bebidas">
+          <i class="fa-solid fa-wine-glass-alter"></i> Bebidas
+        </button>
+        <button class="tab-btn highlight" data-category="ofertas">
+          <i class="fa-solid fa-tags"></i> Ofertas Especiales
+        </button>
+      </div>
+
+      <!-- Dishes Grid -->
+      <div class="dishes-grid-wrapper">
+        <div class="active-filters-info" id="active-filters-info">
+          Mostrando <span id="results-count">50</span> deliciosos platos
+        </div>
+        <div id="dishes-grid" class="dishes-grid">
+          <!-- Dynamically filled with JS -->
+        </div>
+        <!-- No results container -->
+        <div id="no-results" class="no-results hidden">
+          <i class="fa-regular fa-face-frown"></i>
+          <h4>No encontramos platos con tu búsqueda</h4>
+          <p>Prueba con otros ingredientes o categorías.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sliding Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Tu Pedido</h3>
+        <button id="cart-close" class="close-btn" aria-label="Cerrar carrito"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="cart-body" id="cart-items-container">
+        <!-- Dynamically filled with JS -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="summary-line">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">S/. 0.00</span>
+        </div>
+        <div class="summary-line text-success">
+          <span>Descuento aplicado:</span>
+          <span id="cart-discount">-S/. 0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Envío (Delivery):</span>
+          <span id="cart-shipping">S/. 0.00</span>
+        </div>
+        <div class="summary-line total-line">
+          <span>Total a Pagar:</span>
+          <span id="cart-total">S/. 0.00</span>
+        </div>
+        
+        <button id="checkout-trigger" class="btn btn-primary btn-block" disabled>
+          <i class="fa-solid fa-check"></i> Proceder al Pago / WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Form Modal -->
+  <div id="checkout-modal" class="modal">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close-btn" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-receipt"></i> Completar tu Pedido</h2>
+        <p>Enviaremos el resumen detallado directo a nuestro WhatsApp de atención.</p>
+      </div>
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-group">
+          <label for="form-name"><i class="fa-solid fa-user"></i> Nombre Completo *</label>
+          <input type="text" id="form-name" placeholder="Ej: Juan Pérez" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="form-phone"><i class="fa-solid fa-phone"></i> WhatsApp de Contacto *</label>
+          <input type="tel" id="form-phone" placeholder="Ej: +51 987 654 321" required>
+        </div>
+
+        <div class="form-group">
+          <label for="form-address"><i class="fa-solid fa-location-dot"></i> Dirección de Entrega *</label>
+          <input type="text" id="form-address" placeholder="Ej: Av. Larco 123, Dpto 402 - Miraflores" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="form-payment"><i class="fa-solid fa-credit-card"></i> Método de Pago *</label>
+            <select id="form-payment" required>
+              <option value="efectivo">Efectivo contra entrega</option>
+              <option value="yape-plin">Pago móvil (Yape / Plin)</option>
+              <option value="transferencia">Transferencia Bancaria</option>
+              <option value="tarjeta">Tarjeta de Crédito/Débito al recibir</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="form-notes"><i class="fa-solid fa-comment-dots"></i> Instrucciones especiales (Opcional)</label>
+          <textarea id="form-notes" placeholder="Ej: Sin cebolla, tocar timbre 2, traer cambio de S/. 50, etc." rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-large">
+          <i class="fa-brands fa-whatsapp"></i> Confirmar Pedido en WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <!-- About Column -->
+      <div class="footer-col brand-col">
+        <div class="logo-area">
+          <div class="logo-circle">S</div>
+          <span class="logo-text">SAY Foods</span>
+        </div>
+        <p class="brand-desc">Ofreciendo la mayor variedad de platos nacionales e internacionales con frescura, sabor inigualable y delivery express 3D.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links Column -->
+      <div class="footer-col">
+        <h4>Enlaces Rápidos</h4>
+        <ul>
+          <li><a href="#menu-anchor" class="scroll-to-menu">Explorar Carta</a></li>
+          <li><a href="#" class="filter-offers">Platos en Oferta</a></li>
+          <li><a href="#" class="scroll-to-menu" data-cat="entradas">Entradas</a></li>
+          <li><a href="#" class="scroll-to-menu" data-cat="platos-fuertes">Platos Fuertes</a></li>
+          <li><a href="#" class="scroll-to-menu" data-cat="postres">Postres y Bebidas</a></li>
+        </ul>
+      </div>
+
+      <!-- Hours / Info Column -->
+      <div class="footer-col">
+        <h4>Horarios de Atención</h4>
+        <ul class="hours-list">
+          <li><span>Lunes a Jueves:</span> <span>11:00 AM - 10:00 PM</span></li>
+          <li><span>Viernes y Sábado:</span> <span>11:00 AM - 11:30 PM</span></li>
+          <li><span>Domingos:</span> <span>11:00 AM - 9:00 PM</span></li>
+          <li class="status-badge"><span class="indicator open"></span> Abierto Ahora para Delivery</li>
+        </ul>
+      </div>
+
+      <!-- Newsletter Column -->
+      <div class="footer-col">
+        <h4>Boletín de Ofertas</h4>
+        <p>Suscríbete para recibir cupones de descuento exclusivos del 10% y ofertas relámpago.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Tu correo electrónico" required>
+          <button type="submit" aria-label="Suscribirse"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p>&copy; 2026 COMIDAS SAY. Todos los derechos reservados. Creado con amor gastronómico.</p>
+        <div class="footer-policies">
+          <a href="#">Términos de Servicio</a>
+          <a href="#">Política de Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="dishes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
